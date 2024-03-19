@@ -1,4 +1,4 @@
-# Welcome to the UnofficialCrusaderPatch3 wiki!
+# Welcome
 Here you can find all documentation for the modification framework.
 
 ## Components
