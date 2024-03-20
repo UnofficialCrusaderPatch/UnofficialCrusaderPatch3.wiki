@@ -31,8 +31,8 @@ The files in an extension are as follows:
   }
 ```
 
-The function `enable` is called when the main process is starting.
-This function can run available `lua` functions, either provided by other extensions or provided by the framework itself.
+  The function `enable` is called when the main process is starting.
+  This function generally speaking runs available `lua` functions, either provided by other extensions or provided by the framework itself.
 
 #### /*/
 Any (sub)folders are allowed
