@@ -26,8 +26,8 @@ The files in an extension are as follows:
   Optional lua file containing, when present, at least the following:
 ```lua
   return {
-    enable = function(self, config, extensions) end,
-    disable = function(self, config, extensions) end,
+    enable = function(self, config) end,
+    disable = function(self, config) end,
   }
 ```
 
