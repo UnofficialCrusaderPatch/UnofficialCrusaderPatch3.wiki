@@ -2,15 +2,15 @@
 > Work in progress!
 
 ## Potential areas of focus
-- [Game UI/UX](#game_ui_ux)
-- [Game Visuals](#game_visuals)
-- [UCP Customization and UI/UX](#ucp_customization_and_ui_ux)
+- [Game UI/UX](#game-ui-ux)
+- [Game Visuals](#game-visuals)
+- [UCP Customization and UI/UX](#ucp-customization-and-ui-ux)
 - [User-Generated Content](#user-generated-content)
-- General Gameplay
-- AI Improvements
-- Map Editor Improvements
-- Multiplayer Improvements
-- Communication/Guidance
+- [General Gameplay Improvements](#general-gameplay-improvements)
+- [AI Improvements](#ai-improvements)
+- [Map Editor Improvements](#map-editor-improvements)
+- [Multiplayer Improvements](#multiplayer-improvements)
+- [Communication/Guidance](#communication-guidance)
 
 ## Game UI/UX
 Consider small UI/UX improvements that provide improved QoL or (easier) access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. Besides, especially for input handling / controls, there's some long-desired improvements waiting to be implemented. \
@@ -76,7 +76,6 @@ We want players to be able to create high-quality maps and scenarios with as lit
 
 ## Communication/Guidance
 - Feedback
-- test `rgb(9, 105, 218)` test asdasdasd test
 
 > [!NOTE]
 > TODO
