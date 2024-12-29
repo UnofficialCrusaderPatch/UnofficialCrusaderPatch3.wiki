@@ -5,7 +5,7 @@
 - [Game UI/UX](#game_ui_ux)
 - [Game Visuals](#game_visuals)
 - [UCP Customization and UI/UX](#ucp_customization_and_ui_ux)
-- User Generated Content
+- [User-Generated Content](#user-generated-content)
 - General Gameplay
 - AI Improvements
 - Map Editor Improvements
@@ -13,12 +13,17 @@
 - Communication/Guidance
 
 ## Game UI/UX
-Consider small UI/UX improvements that provide improved QoL or access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. E.g.: 
+Consider small UI/UX improvements that provide improved QoL or (easier) access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. Besides, especially for input handling / controls, there's some long-desired improvements waiting to be implemented. \
+Some examples: 
 - [Load button in skirmish lobby](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/42), 
 - [Display ingame indicator for reaching the unit limit](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/50), 
 - Make castle builder and play scenario menus accessible in extreme
-- Increase size of unit dots on minimap (exists already as rebalancer entry for the old rebalancer)
+- Increase size of unit dots on minimap (exists already as rebalancing entry for the old rebalancer)
 - Minimap that displays the entire map
+- Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, as is common in many other RTS games). 
+- Input remapping system \
+(Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, that's fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
+
 
 ## Game Visuals
 Do not waste time on hugely complex visual changes like generally higher texture resolution / pixel density, higher animation framerate or similar. (The effort to rewrite the game's rendering pipeline and create all-new higher-res textures and animations, while also maintaining stability and compatibility with existing texture packs... is just not really feasible, nor worth it.) \
@@ -29,17 +34,28 @@ However, small-scale changes within the existing system's limitations can provid
 - Make the max height for a select few key textures (wall and cliff sides) configurable, because with vanilla they loop for tall walls/cliffs, which looks kinda stupid and heavily limits options for retexturing them nicely. (Working prototype for this exists, iirc) 
 - There are 2 "growth stages" for dead trees. Currently, both stages show the same texture, but the sprite sheets for trees actually contain 2 different sprites. 
 
+
 ## UCP Customization and UI/UX
 We want to make sure there is no confusion for users in the GUI, and players can effortlessly navigate and use it to customize their game. 
-- 
+- Improve content search (tagging of extensions, searching by tag and free text search)
+- Show dependencies between extensions (reverse dependency search)
+- Improve error handling / messages! E.g. _„FATAL Failed to run main.lua (...) [callstack]“_ is NOT understandable to normal users, and does not point them to potential causes or solutions for the issue. Something like _„outdated game version is not supported, please update!“_ or _„your language version of the game seems unusual; the following feature is not supported there: [name of some specific feature / setting]“_ would be a lot more helpful. \
+Note: _We_ might be able to utilize stacktrace info, but it creates a better atmosphere when out of 10 people trying with 1.3, 9 get sufficiently informed how to get 1.4 by the UCP GUI and only 1 guy posts „can’t launch game with UCP!“ on discord or github and needs manual half an hour of manual attention from us, including sending us his log file that contains the stacktrace anyway. Currently it feels rather the other way around where 9/10 do talk to us about how UCP doesn’t work for them. Maybe stacktraces can be put into a log file, or displayed/copied via some button in the error popup, but it shouldn't be the first thing the user encounters. 
+- Add periodic or manual update checks without requiring the user to manually restarting the GUI. 
+- Translations! UCP2 was available in multiple languages, but UCP3 is not (yet). 
+- The „UCP2 Legacy“ extension has been named like this because of plans to modularize and cleanup the features in there and put them into different extensions afterwards. However, until that happens (if it happens?), we might want to think about whether the naming for this plugin is ideal, or what we can do to make it more intuitive for people to use this. Maybe some guidance can solve this, though (see below). 
 - Make some UCP-settings customizable at SHC runtime, perhaps? 
-TODO
+
 
 ## User-Generated Content
+Continue to encourage and assist people to get more quality content into the UCP store. UCP GUI improvements will also help managing and finding the content you are interested in more easily as the store fills more. 
+
 
 ## General Gameplay Improvements
 
+
 ## AI Improvements
+
 
 ## Map Editor Improvements
 We want players to be able to create high-quality maps and scenarios with as little avoidable hassle and pain as possible. Many of the community's most experienced mapmakers also regularly use various external tools in recent years, but integrating them with the UCP in some way or another could make them more available, improve their usability and potentially offer new ways to enhance and expand them. 
@@ -55,8 +71,12 @@ We want players to be able to create high-quality maps and scenarios with as lit
   - ...
 
 ## Multiplayer Improvements
+- Finish the replay system! 
+
 
 ## Communication/Guidance
+- Feedback
+- test `rgb(9, 105, 218)` test asdasdasd test
 
 > [!NOTE]
 > TODO
