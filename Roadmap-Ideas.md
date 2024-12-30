@@ -1,5 +1,9 @@
 > [!NOTE]
-> Work in progress!
+> Work in progress! \
+> TODO:
+> - Add more stuff (none of the sections is fully complete yet, some are plain-empty so far) 
+> - Using this list of ideas to make something that remotely resembles a roadmap, or at least some more structure / metadata 
+> - Encapsulate a few more things into their own issue threads to link to 
 
 ## Potential areas of focus
 - [Game UI/UX](#game-uiux)
