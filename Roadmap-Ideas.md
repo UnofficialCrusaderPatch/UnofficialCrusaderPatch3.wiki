@@ -2,27 +2,27 @@
 > Work in progress!
 
 ## Potential areas of focus
-- [Game UI/UX](#game-ui-ux)
+- [Game UI/UX](#game-uiux)
 - [Game Visuals](#game-visuals)
-- [UCP Customization and UI/UX](#ucp-customization-and-ui-ux)
+- [UCP Customization and UI/UX](#ucp-customization-and-uiux)
 - [User-Generated Content](#user-generated-content)
 - [General Gameplay Improvements](#general-gameplay-improvements)
 - [AI Improvements](#ai-improvements)
 - [Map Editor Improvements](#map-editor-improvements)
 - [Multiplayer Improvements](#multiplayer-improvements)
-- [Communication/Guidance](#communication-guidance)
+- [Communication and Guidance](#communication-and-guidance)
 
 ## Game UI/UX
 Consider small UI/UX improvements that provide improved QoL or (easier) access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. Besides, especially for input handling / controls, there's some long-desired improvements waiting to be implemented. \
 Some examples: 
 - [Load button in skirmish lobby](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/42), 
 - [Display ingame indicator for reaching the unit limit](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/50), 
-- Make castle builder and play scenario menus accessible in extreme
+- Make castle builder, historical campaigns and play scenario menus accessible in extreme
 - Increase size of unit dots on minimap (exists already as rebalancing entry for the old rebalancer)
 - Minimap that displays the entire map
 - Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, as is common in many other RTS games). 
 - Input remapping system \
-(Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, that's fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
+  (Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, that's fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
 
 
 ## Game Visuals
@@ -40,7 +40,7 @@ We want to make sure there is no confusion for users in the GUI, and players can
 - Improve content search (tagging of extensions, searching by tag and free text search)
 - Show dependencies between extensions (reverse dependency search)
 - Improve error handling / messages! E.g. _„FATAL Failed to run main.lua (...) [callstack]“_ is NOT understandable to normal users, and does not point them to potential causes or solutions for the issue. Something like _„outdated game version is not supported, please update!“_ or _„your language version of the game seems unusual; the following feature is not supported there: [name of some specific feature / setting]“_ would be a lot more helpful. \
-Note: _We_ might be able to utilize stacktrace info, but it creates a better atmosphere when out of 10 people trying with 1.3, 9 get sufficiently informed how to get 1.4 by the UCP GUI and only 1 guy posts „can’t launch game with UCP!“ on discord or github and needs manual half an hour of manual attention from us, including sending us his log file that contains the stacktrace anyway. Currently it feels rather the other way around where 9/10 do talk to us about how UCP doesn’t work for them. Maybe stacktraces can be put into a log file, or displayed/copied via some button in the error popup, but it shouldn't be the first thing the user encounters. 
+  Note: _We_ might be able to utilize stacktrace info, but it creates a better atmosphere when out of 10 people trying with 1.3, 9 get sufficiently informed how to get 1.4 by the UCP GUI and only 1 guy posts „can’t launch game with UCP!“ on discord or github and needs manual half an hour of manual attention from us, including sending us his log file that contains the stacktrace anyway. Currently it feels rather the other way around where 9/10 do talk to us about how UCP doesn’t work for them. Maybe stacktraces can be put into a log file, or displayed/copied via some button in the error popup, but it shouldn't be the first thing the user encounters. 
 - Add periodic or manual update checks without requiring the user to manually restarting the GUI. 
 - Translations! UCP2 was available in multiple languages, but UCP3 is not (yet). 
 - The „UCP2 Legacy“ extension has been named like this because of plans to modularize and cleanup the features in there and put them into different extensions afterwards. However, until that happens (if it happens?), we might want to think about whether the naming for this plugin is ideal, or what we can do to make it more intuitive for people to use this. Maybe some guidance can solve this, though (see below). 
@@ -48,13 +48,27 @@ Note: _We_ might be able to utilize stacktrace info, but it creates a better atm
 
 
 ## User-Generated Content
-Continue to encourage and assist people to get more quality content into the UCP store. UCP GUI improvements will also help managing and finding the content you are interested in more easily as the store fills more. 
+Generally, we want to encourage and assist people with adding new, high quality content to the UCP store, as well as improving managing and finding the content you are interested in more easily as the store fills more. But if we can, we should also aid people in creating new content in the first place. 
+- See [Map Editor Improvements](#map-editor-improvements) for some improvements for creating new maps. 
+- Allow custom trails for regular Crusader as well, and make such custom trail definitions available as extensions via UCP store (for SHC and SHC-E respectively). 
+- Maybe even add support for custom campaigns? (See [Custom Campaigns](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/51) for more details.)
 
 
 ## General Gameplay Improvements
+Improving gameplay, possibly even providing new features, game modes or supporting alternative playing styles is always a plus, if we have good ideas with feasible scope/complexity. 
+- Polish, expand and use the rebalancing module (standardized system for many simple small-scale changes / value adjustments)
+- New features (like the healers healing units) can provide novelty and help improve overall gameplay. \
+  Some example ideas: 
+  - Make hunters shoot enemy units (as they already do outside skirmish), 
+  - Having building default entrances be aligned based on keep orientation - which would solve issues with siege tents (for AI and human players) as well as unintuitive player eco asymmetries. 
+  - Reworking religion / priests beyond a simple rebalancing value change (see [Priest Behaviour Rework](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
+- Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
+- Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
+
 
 
 ## AI Improvements
+- Work towards fixing long-standing AI issues (especially related to AI attacks and raids). 
 
 
 ## Map Editor Improvements
@@ -74,7 +88,7 @@ We want players to be able to create high-quality maps and scenarios with as lit
 - Finish the replay system! 
 
 
-## Communication/Guidance
+## Communication and Guidance
 - Feedback
 
 > [!NOTE]
