@@ -5,6 +5,7 @@
 > - Using this list of ideas to make something that remotely resembles a roadmap, or at least some more structure / metadata 
 > - Encapsulate a few more things into their own issue threads to link to 
 
+
 ## Potential areas of focus
 - [Game UI/UX](#game-uiux)
 - [Game Visuals](#game-visuals)
@@ -16,6 +17,7 @@
 - [Multiplayer Improvements](#multiplayer-improvements)
 - [Communication and Guidance](#communication-and-guidance)
 
+
 ## Game UI/UX
 Consider small UI/UX improvements that provide improved QoL or (easier) access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. Besides, especially for input handling / controls, there's some long-desired improvements waiting to be implemented. \
 Some examples: 
@@ -24,9 +26,11 @@ Some examples:
 - Make castle builder, historical campaigns and play scenario menus accessible in extreme
 - Increase size of unit dots on minimap (exists already as rebalancing entry for the old rebalancer)
 - Minimap that displays the entire map
-- Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, as is common in many other RTS games). 
-- Input remapping system \
-  (Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, that's fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
+- Fix semi-broken rally points for cathedral monks (ignored by all newly-recruited monks as soon as the first monk arrives there) 
+- Fix invisible map descriptions in skirmish / mp lobby screen 
+- Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, and/or opening different menus, as is common in many other RTS games). 
+- Input remapping system / customizable hotkeys \
+  (Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, or is only configurable via some JSON text file, that's perfectly fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
 
 
 ## Game Visuals
@@ -44,7 +48,7 @@ We want to make sure there is no confusion for users in the GUI, and players can
 - Improve content search (tagging of extensions, searching by tag and free text search)
 - Show dependencies between extensions (reverse dependency search)
 - Improve error handling / messages! E.g. _„FATAL Failed to run main.lua (...) [callstack]“_ is NOT understandable to normal users, and does not point them to potential causes or solutions for the issue. Something like _„outdated game version is not supported, please update!“_ or _„your language version of the game seems unusual; the following feature is not supported there: [name of some specific feature / setting]“_ would be a lot more helpful. \
-  Note: _We_ might be able to utilize stacktrace info, but it creates a better atmosphere when out of 10 people trying with 1.3, 9 get sufficiently informed how to get 1.4 by the UCP GUI and only 1 guy posts „can’t launch game with UCP!“ on discord or github and needs manual half an hour of manual attention from us, including sending us his log file that contains the stacktrace anyway. Currently it feels rather the other way around where 9/10 do talk to us about how UCP doesn’t work for them. Maybe stacktraces can be put into a log file, or displayed/copied via some button in the error popup, but it shouldn't be the first thing the user encounters. 
+  Note: _We_ might be able to utilize stacktrace info, but it creates a better atmosphere when out of 10 people trying with v1.3, 9 get sufficiently informed how to get v1.4 by the UCP GUI and only 1 guy posts „can’t launch game with UCP!“ on discord or github and needs manual half an hour of manual attention from us, including sending us his log file that contains the stacktrace anyway. Currently it feels rather the other way around where 9/10 do talk to us about how UCP doesn’t work for them. Maybe stacktraces can be put into a log file, or displayed/copied via some button in the error popup, but it shouldn't be the first thing the user encounters. 
 - Add periodic or manual update checks without requiring the user to manually restarting the GUI. 
 - Translations! UCP2 was available in multiple languages, but UCP3 is not (yet). 
 - The „UCP2 Legacy“ extension has been named like this because of plans to modularize and cleanup the features in there and put them into different extensions afterwards. However, until that happens (if it happens?), we might want to think about whether the naming for this plugin is ideal, or what we can do to make it more intuitive for people to use this. Maybe some guidance can solve this, though (see below). 
@@ -56,6 +60,12 @@ Generally, we want to encourage and assist people with adding new, high quality 
 - See [Map Editor Improvements](#map-editor-improvements) for some improvements for creating new maps. 
 - Allow custom trails for regular Crusader as well, and make such custom trail definitions available as extensions via UCP store (for SHC and SHC-E respectively). 
 - Maybe even add support for custom campaigns? (See [Custom Campaigns](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/51) for more details.)
+- Continue to work with content creators to release some awesome existing community content as UCP store entries. Maps/mission packs, AIs, texture packs (e.g. Monsterfish's adjusted SH1 and SHC texture packs, or also Steinhauer's nordic pack or Salen's "volcanic" pack), etc. 
+<details><summary>Example: Salen's pack, quite the change from vanilla visuals :D (**show image**)</summary>
+
+![Salen's Pack Teaser](https://github.com/user-attachments/assets/85df3e40-77c4-4681-b6cc-7168121b8515)
+
+</details>
 
 
 ## General Gameplay Improvements
@@ -68,7 +78,9 @@ Improving gameplay, possibly even providing new features, game modes or supporti
   - Reworking religion / priests beyond a simple rebalancing value change (see [Priest Behaviour Rework](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
 - Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
 - Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
-
+- Finish the replay system! (arguably, this is useful both for multiplayer as well as regular singleplayer, AI battles and game balancing testing or mechanics analysis videos) 
+- "Officially" add the "active spectator mode" (both a human player and an AI being present on player 1 slot at the same time) as an option. Currently, it can already be enabled via some tricks/workarounds, but that's always a bit hacky and can potentially "corrupt" maps unintentionally. 
+- Make spectator mode configurable in the skirmish lobby (some button for player 1 to toggle between `active spectator (human + AI) | passive spectator (AI only) | off (human only)`
 
 
 ## AI Improvements
@@ -88,12 +100,53 @@ We want players to be able to create high-quality maps and scenarios with as lit
   - Directly setting game speed to very low or high values for testing purposes. 
   - ...
 
+
 ## Multiplayer Improvements
-- Finish the replay system! 
+We want to make multiplayer accessible, enjoyable and configurable so that different people can play to their liking. 
+- QoL improvements, e.g. 
+  - Improved ingame and/or game-end statistics 
+  - Better chat (history) display 
+  - Replay system integration 
+  - Improved autosave system (cycle between several autosave slots instead of always overwriting the same slot with the very next autosave; or add player names or date/time to autosave; possibly archive old autosaves in a subfolder; allow shorter autosave intervals than 5mins for less loss of progress when loading) 
+  - Ability for the host to change game speed in MP at runtime 
+  - Additional MP lobby options/UI improvements, etc. 
+  - Fix issues with player names and chat messages sometimes turning invisible (seemingly random)
+- Multiplayer stability improvements (networking code improvements or parameter customization to avoid issues where possible, e.g. input latency („fake lag“) parameter. Ideally, some parameters could also be adjusted during the game by the host (e.g. via new GUI elements or text-based chat commands), or at least in the multiplayer lobby screen --> ties in with QoL improvements for MP lobby options/UI) 
+<details><summary>Example: Settlers United ("the UCP for _Settlers IV_") provides custom options UI in multiplayer lobbies; some of the option can be used/changed during a running game as well. (**show image**)</summary>
+
+![Settlers United Multiplayer Lobby Options](https://github.com/user-attachments/assets/66541431-c6d5-49e9-b564-6937e65e9535)
+
+</details>
+- Integrate and polish Showdown's steamworks connection system (RedirectPlay) for MP (small drawback: Steam-exclusivity) to make it more accessible to find a lobby directly ingame
+  - TODO for stable functionality: Host migration, preventing late-joining (joining running matches), leaving/joining players in-between matches, private/friends-only lobby options functionality. 
+  - TODO for UX: Improve lobby creation / pw enter UI, consider adding more info to the lobby search UI (e.g. indicator for running games, player count in lobby, settings/gamemode used by lobby)
+- Potentially we can make it work to have ranked games, and a ranking system with some ranking tables to be viewed over the UCP website? (see "Settlers United" for a _Settlers IV_ community modding project, similar to the UCP, that did just that!) 
+- SH1 had a "king of the hill" multiplayer gamemode. Maybe there's disabled remnants of this still in SHC that could be used to enable this for SHC multiplayer as well? 
+- Also, more generally speaking, if possible, some additional gamemodes could be quite interesting. E.g. 
+  - "2 Player Co-op": 2 (human) players sharing the same "logical" player slot so they can share and control the same eco, units, etc. (a bit like the so-called "active spectator mode" in singleplayer that allows sharing the same player slot with an AI, something that is possible and used already)
+  - "Multiplayer scenarios": Maps with scripted events, invasions (and possibly also AI opponents) that can be played by multiple players. 
+  - Perhaps allow starting any singleplayer map in MP via "2 Player Co-op" (i.e. multiple humans interacting all with logical player 1) --> Instantly we get a cooperative "freebuild", cooperative campaigns, cooperative scenarios
+- Make MP-relevant info more available in the UCP3 GUI regarding what to do consider / how to play MP with the UCP, promoting relevant discords, setups, helpful info, etc. Maybe even displaying currently open MP game lobbies? 
 
 
 ## Communication and Guidance
-- Feedback
+We want to make the UCP, its features and general functionality, as well as cool user-generated content more well-known and accessible. The UCP already provides a ton of stuff (and a lot of it is by now even taken for granted / as a baseline for our community), but besides some videos of a few people using the UCP behind the scenes in some way (e.g. for AI battles), there's still rather little presence of it online, and for some aspects of the UCP, many people struggle to find adequate information. 
+- Include more info stuff in the GUI directly, or embed/link to resources like explanation or showcase videos on YouTube about individual aspects. The last couple releases of UCP2 featured some images and GIFs to illustrate and showcase new features on the GitHub release pages. Something like this in the UCP3 GUI could help visualize how things work. 
+- Generally, create more structured and modular videos, rather than trying to make a single 30min video "UCP tutorial for all the things" that many people have no time to watch, or may simply find to be outdated and ambiguous or obsolete soon after. 
+- Also, a good UX-centered "UCP2 to UCP3" video might help people understand which "old and known" aspects of UCP2 correspond to what in UCP3. Not sure whether to best tackle this with a concise video, some info graphics or at least an additional FAQ section on the discord. 
+- Add a feedback form / links (to discord's feedback section, to github issue sections) in the UCP GUI. 
+- Guide people to the discord (and especially the help/faq resources available there) as well as the UCP website more prominently from the UCP GUI. (Currently you need to find the small banner inside the "credits" modal, and get no context what to expect on the discord; and the website is linked nowhere at all, iirc.)
+- The first hurdle to new users is already finding the correct github repository and finding the correct download on there. For tech-savvy people, this is not an issue, but it happens often enough that people don’t find their way and require manual assistance. We can probably improve on this somehow? Can we also make the faq on the discord server more prominent for people who newly join the discord server? 
+- Info graphics on certain things can go a long way, combining the static structure and persistence of texts with the visuality of images or tutorial videos. They can be used not only specifically to explain the UCP itself (e.g. "How To Create an Extension", "How To Use a Pack I heard of" or "How Feature XY works / Before-and-After"), but also certain aspects of the game (e.g. "Hotkeys", "Multiplayer caveats and troubleshooting", "Unit stances", or some mapmaking-related topics). \
+Things like a proper "Hotkeys" overview... that's info that pro players may know by heart at some point, but it is still a valuable resource to new or casual players, making it more accessible to use these hotkeys by making people more aware of them (both for vanilla and possibly UCP-extended ones in the future). And generally speaking, this sort of thing can make all the difference between a feature getting used vs being ignored for quite many people. (In the year 2024, there's still people who are absolutely amazed after discovering they can simply press F1 in Freebuild mode to access a menu for spawning events and invasions, use number keys to set rally points for unit recruitment, press Ctrl+M to open the trading post menu, etc.) \
+<details><summary>Example: Settlers United ("the UCP for _Settlers IV_") uses this approach. You can open an infographic about the game's (SU-extended) Hotkeys in a separate window through the SU-Launcher. (**show image**)</summary>
+
+![Settlers United Hotkeys Infographics](https://github.com/user-attachments/assets/892da70b-0a29-4fd4-8fca-c5c9b7020108)
+
+</details>
+- The UCP GUI currently is a bit of a "text monster" (just like this wiki page^^) that is all about reading and reading and reading, with very little to *look at* besides the Reconquista teaser header backdrop image. And with a lack of visualisation and built-in "help resources" in visual or also textual form, a lot of people are currently more confused or scared or overwhelmed than they'd have to be. 
+
+
 
 > [!NOTE]
 > TODO
