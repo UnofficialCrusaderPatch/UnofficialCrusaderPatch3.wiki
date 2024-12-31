@@ -144,7 +144,8 @@ Things like a proper "Hotkeys" overview... that's info that pro players may know
 ![Settlers United Hotkeys Infographics](https://github.com/user-attachments/assets/892da70b-0a29-4fd4-8fca-c5c9b7020108)
 
 </details>
-- The UCP GUI currently is a bit of a "text monster" (just like this wiki page^^) that is all about reading and reading and reading, with very little to *look at* besides the Reconquista teaser header backdrop image. And with a lack of visualisation and built-in "help resources" in visual or also textual form, a lot of people are currently more confused or scared or overwhelmed than they'd have to be. 
+- Tutorial / guide texts are currently few and far apart, spread across Github wiki pages, the UCP website and some discord channels. We should try and establish the wiki as a knowledge base where all relevant info can be found, and make sure the github wiki is more easily found by users from elsehwere (UCP GUI, Website, Discord). Writing and/or updating guides as well, ofc (AIC editing in particular!). 
+- The UCP GUI itself currently is a bit of a "text monster" (just like this wiki page^^) that is all about reading and reading and reading, with very little to *look at* besides the Reconquista teaser header backdrop image. And with a lack of visualisation and built-in "help resources" in visual or also textual form, a lot of people are currently more confused or scared or overwhelmed than they'd have to be. 
 
 
 
