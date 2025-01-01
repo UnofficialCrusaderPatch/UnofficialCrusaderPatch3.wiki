@@ -21,7 +21,7 @@
 ## Game UI/UX
 Consider small UI/UX improvements that provide improved QoL or (easier) access to previously inaccessible features. E.g. additional/improved ingame UI, graphics API replacer improvements, or similar. Besides, especially for input handling / controls, there's some long-desired improvements waiting to be implemented. \
 Some examples: 
-- [Load button in skirmish lobby](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/42), 
+- [Show load button in skirmish lobby](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/42), 
 - [Display ingame indicator for reaching the unit limit](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/50), 
 - Make castle builder, historical campaigns and play scenario menus accessible in extreme
 - Increase size of unit dots on minimap (exists already as rebalancing entry for the old rebalancer)
@@ -71,20 +71,39 @@ Generally, we want to encourage and assist people with adding new, high quality 
 ## General Gameplay Improvements
 Improving gameplay, possibly even providing new features, game modes or supporting alternative playing styles is always a plus, if we have good ideas with feasible scope/complexity. 
 - Polish, expand and use the rebalancing module (standardized system for many simple small-scale changes / value adjustments)
+- Choose building default entrances based on keep orientation (instead of being identical for all players) - which would solve issues with siege tents (for AI and human players) as well as unintuitive player eco asymmetries. 
 - New features (like the healers healing units) can provide novelty and help improve overall gameplay. \
   Some example ideas: 
   - Make hunters shoot enemy units (as they already do outside skirmish), 
-  - Having building default entrances be aligned based on keep orientation - which would solve issues with siege tents (for AI and human players) as well as unintuitive player eco asymmetries. 
   - Reworking religion / priests beyond a simple rebalancing value change (see [Priest Behaviour Rework](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
 - Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
 - Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
 - Finish the replay system! (arguably, this is useful both for multiplayer as well as regular singleplayer, AI battles and game balancing testing or mechanics analysis videos) 
 - "Officially" add the "active spectator mode" (both a human player and an AI being present on player 1 slot at the same time) as an option. Currently, it can already be enabled via some tricks/workarounds, but that's always a bit hacky and can potentially "corrupt" maps unintentionally. 
 - Make spectator mode configurable in the skirmish lobby (some button for player 1 to toggle between `active spectator (human + AI) | passive spectator (AI only) | off (human only)`
+- Fix hunter pathfinding issues (no targetting of deer that is too close to them)
+- Fix/improve deer breeding (in vanilla SHC, it is always just a matter of time until they go extinct (unlike for SH1), as their breeding is dysfunctional)
+- Adjust aggressive and defensive stance provoking and building targetting ranges to have more relevant use cases; potentially also tweak how they work in general, to improve their usefulness. 
+- Make dead units no longer count for taking over (or preventing a takeover) of gatehouses. There's a number of reasons to implement this change: It just doesn't make any sense that a corpse still defends or conquers a structure against (alive) enemy units, and does feel both unintuitive, random/unpredictable (as different unit types have vastly different "death animation" as well as "corpse despawn timer" lengths), and also frustrating. Last but not least, it also happens to make assassins (quite short despawn timer) particularly bad at their original core role in the game - climbing walls and conquering badly-guarded enemy gatehouses (a game mechanic that is already quite underused by most human and AI players). 
+- Fix projectile trajectories when aiming at units that are currently slowed down (by swamps, fords, uphill). Currently, all ranged units constantly misfire while targetting slowed-down units, due to ignoring the slowdown and shooting too far ahead of the unit. (Terrain that slows down approaching troops should be a hindrance for assaults, not a nonsensical invincibility cheat code that also works quite inconsistently for different unit types.) 
+- Add an option to prevent spawning of „ambience units“ (hovel mothers/children, jesters, drunkards, ghosts, chicken). Especially when playing on non-Extreme, this should save a fair bit in terms of global unit limit usage, which comes very handy in matches with many AIs. At the same time, this would also enable players to not have to deal with those "useless" and semi-randomly wandering units blocking construction spaces in competitive gameplay without requiring more invasive options such as allowing general placement of buildings over own units. 
 
 
 ## AI Improvements
 - Work towards fixing long-standing AI issues (especially related to AI attacks and raids). 
+- [Implement an actual "Any" target choice](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/52)
+- [Improve AttMaxDefault AIC Parameter](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/49)
+- Fix AIV unit spots being offset to one side based on the player's keep rotation
+- Add an AIC parameter for max siege engines per attack, iterate the list of 8 siege engines in a similar fashion as the lists of farms or def units (i.e. multiple times if the max is set to values larger than 8). 
+- Allow monks and tunnelers as sortie units, tunnelers as raid units, and rams as harassment siege engines (or raid units, if that happens to be easier to implement) in AICs. Also allow "None" as sortie unit (which currently leads to the AI malfunctioning). 
+- Cancel pitch ditch lighting orders for AI-controlled European archers after one shot. (Vanilla SH1: They shoot once, then stop. Vanilla SHC: They don't shoot at all. Current UCP state: They shoot endlessly if the target pitch ditch tile is obstructed. Desirable behaviour: They shoot once, then stop.) 
+- Do not allow AI to order their archers to light pitch ditches from other players with fire arrows. (Currently, they will happily lit allied or even enemy pitch ditches, with often catastrophic consequences such as setting on fire allied castles. Also, human players cannot light enemy pitch ditchs that way (nor see them), so AI shouldn't do it either.) 
+- Turn the threshold for "enemy unit power" near a pitch ditch that is required to trigger the AI ordering the pitch ditch to be lit into an AIC variable. Currently, it is a global constant shared by all AIs and by default set to zero, which makes all AIs behave the same in this regard, while also being way too trigger happy most of the time. 
+- Make AIs actually use melee unit troop spots in their AIVs properly. Currently, those for swordsmen, pikemen and Arab swordsmen are ignored, and those for slaves sometimes even get filled with ranged units. Ideally, also _add_ the ability to place troop spots for monks and tunnelers to the AIV editor, as those are missing entirely in the vanilla AIV editor UI. 
+- Make the behaviour for melee def units (patrolling between available spots / standing in place) an AIC parameter instead of a globally hardcoded constant depending on unit type. (In vanilla, macemen and spearmen patrol; so do horse archars. Assassins and knights don't... and all others just ignore the spots and stack on the keep instead.)
+- [Improve and AIC-ify AI panic gold tributes](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/47)
+- Allow AI-to-AI resource and help requests: Requests by allied AI players should be treated exactly the same way as requests by allied human players, instead of being skipped. 
+- Add AIC parameters for the sortie recruitment probability. In vanilla, sorties are always recruited and prioritized over anything else, which often drains a lot of valuable gold and/or weapons from the AIs for little effect, and also generally heavily limits AI modders' ability to develop differently-behaving AI characters. (As a hacky "workaround" for the complete lack of control over sortie recruitment, many currently use a trick to disable sorties for their AIs entirely by setting Monks as sorties, since those are generally ignored by the AI for whatever reason.) 
 
 
 ## Map Editor Improvements
@@ -110,7 +129,7 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
   - Improved autosave system (cycle between several autosave slots instead of always overwriting the same slot with the very next autosave; or add player names or date/time to autosave; possibly archive old autosaves in a subfolder; allow shorter autosave intervals than 5mins for less loss of progress when loading) 
   - Ability for the host to change game speed in MP at runtime 
   - Additional MP lobby options/UI improvements, etc. 
-  - Fix issues with player names and chat messages sometimes turning invisible (seemingly random)
+  - Fix issues with player names and chat messages sometimes turning invisible (seemingly random), both in MP lobbies and ingame
 - Multiplayer stability improvements (networking code improvements or parameter customization to avoid issues where possible, e.g. input latency („fake lag“) parameter. Ideally, some parameters could also be adjusted during the game by the host (e.g. via new GUI elements or text-based chat commands), or at least in the multiplayer lobby screen --> ties in with QoL improvements for MP lobby options/UI) 
 <details><summary>Example: Settlers United ("the UCP for _Settlers IV_") provides custom options UI in multiplayer lobbies; some of the option can be used/changed during a running game as well. (**show image**)</summary>
 
@@ -118,8 +137,9 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
 
 </details>
 - Integrate and polish Showdown's steamworks connection system (RedirectPlay) for MP (small drawback: Steam-exclusivity) to make it more accessible to find a lobby directly ingame
-  - TODO for stable functionality: Host migration, preventing late-joining (joining running matches), leaving/joining players in-between matches, private/friends-only lobby options functionality. 
-  - TODO for UX: Improve lobby creation / pw enter UI, consider adding more info to the lobby search UI (e.g. indicator for running games, player count in lobby, settings/gamemode used by lobby)
+  - Ensure stable functionality: Host migration, preventing late-joining (joining running matches), leaving/joining players in-between matches, private/friends-only lobby options functionality. 
+  - Improve UX: Improve lobby creation / pw enter UI, consider adding more info to the lobby search UI (e.g. indicator for running games, player count in lobby, settings/gamemode used by lobby)
+- Enable dynamic alliances in MP (in SH1, this setting actually exists as a MP lobby option!)
 - Potentially we can make it work to have ranked games, and a ranking system with some ranking tables to be viewed over the UCP website? (see "Settlers United" for a _Settlers IV_ community modding project, similar to the UCP, that did just that!) 
 - SH1 had a "king of the hill" multiplayer gamemode. Maybe there's disabled remnants of this still in SHC that could be used to enable this for SHC multiplayer as well? 
 - Also, more generally speaking, if possible, some additional gamemodes could be quite interesting. E.g. 
