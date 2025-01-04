@@ -28,6 +28,7 @@ Some examples:
 - Minimap that displays the entire map
 - Fix semi-broken rally points for cathedral monks (ignored by all newly-recruited monks as soon as the first monk arrives there) 
 - Fix invisible map descriptions in skirmish / mp lobby screen 
+- Provide some "shortcut" from the granary's food types menu to trading food (in the form of some button leading there directly). It always felt weirdly asymmetrical compared to armoury/stockpile that the granary is not at all linked to trading the goods stored in it. 
 - Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, and/or opening different menus, as is common in many other RTS games). 
 - Input remapping system / customizable hotkeys \
   (Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, or is only configurable via some JSON text file, that's perfectly fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
@@ -41,6 +42,7 @@ However, small-scale changes within the existing system's limitations can provid
 - Add overlays for more buildings that do not have an overlay in vanilla (e.g. some of the towers, gatehouses) similar to those for the tower1 (watchtower) in vanilla. (Note: Reconquista also kinda requires this.)
 - Make the max height for a select few key textures (wall and cliff sides) configurable, because with vanilla they loop for tall walls/cliffs, which looks kinda stupid and heavily limits options for retexturing them nicely. (Working prototype for this exists, iirc) 
 - There are 2 "growth stages" for dead trees. Currently, both stages show the same texture, but the sprite sheets for trees actually contain 2 different sprites. 
+- Add a (customizable) multiplier for the despawn time of all dead unit corpses. Allows players to have corpses remain longer (immersion / more dramatic battlefields), or let them despawn faster. 
 
 
 ## UCP Customization and UI/UX
@@ -76,6 +78,9 @@ Improving gameplay, possibly even providing new features, game modes or supporti
   Some example ideas: 
   - Make hunters shoot enemy units (as they already do outside skirmish), 
   - Reworking religion / priests beyond a simple rebalancing value change (see [Priest Behaviour Rework](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
+  - Disable "stance inheritance" (when selecting a number of units, they all switch to the stance that the majority of the selected units had before), since this messes things up more often than not
+  - Vary ranged units' targetting priorities based on their unit stances (allows for more strategic depth and control over unit behaviour as a player)
+  - Rework stables' horse spawning: Reduce their basic horse spawn rate, but allow them to "refill" their 4 horse spots without requiring the recruited knights to die first. That way, it becomes more feasible for AIs to use knights without requiring huge AIVs filled with tons of stables. It also potentially improves knight balancing for multiplayer. 
 - Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
 - Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
 - Finish the replay system! (arguably, this is useful both for multiplayer as well as regular singleplayer, AI battles and game balancing testing or mechanics analysis videos) 
@@ -83,10 +88,74 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Make spectator mode configurable in the skirmish lobby (some button for player 1 to toggle between `active spectator (human + AI) | passive spectator (AI only) | off (human only)`
 - Fix hunter pathfinding issues (no targetting of deer that is too close to them)
 - Fix/improve deer breeding (in vanilla SHC, it is always just a matter of time until they go extinct (unlike for SH1), as their breeding is dysfunctional)
+- More worker pathing improvements (e.g. https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
+- Unit formation / movement commands (e.g. „spread out!“, dense formation (like on walltop), loose formation, line formation)
+- Hotkey to reduce current unit selection to only injured units (below 50% HP, potentially the percentage being configurable; kudos for the idea go to _Settlers IV_). That way, you can more easily pick injured units to send them away for healing them back up near a healer. 
+- Improve unit pathing around fire: If there is a path around the fire, take it instead of running right into the fire. 
+- Slow down / limit instant fire spreading through adjacent buildings
+- Fix that selecting a unit temporarily slows down running units (e.g. knights) to walking
+- Improve handling of units with different movement speeds: Make them not slow down on selection and default to running at their individual speeds; double-click for moving at the same speed. (Vanilla: Slows down when selecting, default to same speed, double-click for moving at individual speeds.)
+- Revisit the old WIP extension that allows placing buildings over of workers. Ideally, we can make it smarter (displace instead of despawning units, or limit despawning to blocked tiles only – open farmland or other walkable areas inside a building's area shouldn’t despawn units on them!), and ofc multiplayer-compatible. Ideally, it would also be somewhat configurable. One interesting option might also be limiting the feature to „ambient units“, i.e. neither military nor working population, but only mothers and children, jester, travelling fair units, drunkards, hunting dogs, ghosts, as well as possibly unemployed peasants - effectively treating them all like chicken, who are another ambient unit that can already be built-over. 
 - Adjust aggressive and defensive stance provoking and building targetting ranges to have more relevant use cases; potentially also tweak how they work in general, to improve their usefulness. 
 - Make dead units no longer count for taking over (or preventing a takeover) of gatehouses. There's a number of reasons to implement this change: It just doesn't make any sense that a corpse still defends or conquers a structure against (alive) enemy units, and does feel both unintuitive, random/unpredictable (as different unit types have vastly different "death animation" as well as "corpse despawn timer" lengths), and also frustrating. Last but not least, it also happens to make assassins (quite short despawn timer) particularly bad at their original core role in the game - climbing walls and conquering badly-guarded enemy gatehouses (a game mechanic that is already quite underused by most human and AI players). 
 - Fix projectile trajectories when aiming at units that are currently slowed down (by swamps, fords, uphill). Currently, all ranged units constantly misfire while targetting slowed-down units, due to ignoring the slowdown and shooting too far ahead of the unit. (Terrain that slows down approaching troops should be a hindrance for assaults, not a nonsensical invincibility cheat code that also works quite inconsistently for different unit types.) 
 - Add an option to prevent spawning of „ambience units“ (hovel mothers/children, jesters, drunkards, ghosts, chicken). Especially when playing on non-Extreme, this should save a fair bit in terms of global unit limit usage, which comes very handy in matches with many AIs. At the same time, this would also enable players to not have to deal with those "useless" and semi-randomly wandering units blocking construction spaces in competitive gameplay without requiring more invasive options such as allowing general placement of buildings over own units. 
+- Fix units disappearing from control groups if reselecting them with the control group number key while they move onto a gatehouse
+- Fix keep entrance becoming temporarily blocked (pathfinding bug)
+- Fix/rework FireBallista targetting to not all lock onto a single target, and instead behave more like all other ranged units, who spread their shots over multiple enemy units. (Currently, whenever you have a group of more than maybe 2-3 FBals, they end up losing most of their damage to massive overkill every time they shoot, often making it almost useless to even have more of them. 
+- Automarket with proper balancing (i.e. using it comes with some sort of cost)
+- Add hotkeys (e.g. shift / ctrl) for batch-recruiting and batch-buying/selling
+- Allow setting to sleep individual buildings as an alternative to setting to sleep all buildings of the same type. 
+- Maybe we can achieve some sort of cooperation with the [SHCPlayer mod](https://www.moddb.com/mods/shcplayer) by JuGGerNaunT? By now, it has been updated to work with v1.41, and there's a bunch of cool improvements there, including: 
+<details><summary>SHCPlayer contents (excerpt): (**show list**)</summary>
+
+- custom ingame UI for some settings adjustments and new features
+- fixed detection of invisible units and structures: you can no longer detect invisible enemy units and structures with the preview of a building
+- fixed double workers: you can no longer use sleep trick to assign more that one worker to the production
+- fixed stone teleport: blocking path to stone quarry no longer teleports stone to ox tether
+- fixed fire watchers stay at 0 popularity: fire watchers no longer stay with you at 0 popularity
+- fixed apple orchard size: apple orchard size after its construction has been changed from 11x11 to 12x12. it correspond to the size of its preview
+- fixed moat restoring under draw bridge: closing of the draw bridge no longer restores moat under it
+- fixed tunneler selection using bind keys: you can no longer select tunneler with bind keys after you send him to dig tunnel
+- added King of the Hill game mode. /koth lobby command
+- added observer mode. /observer or /obs lobby command
+- option to toggle window mode
+- option to change player color and /color lobby command
+- option to change network latency
+- save lobby settings in config file
+- improved moat planning in multiplayer matches
+- adapted avatar transfer to fit modern network bandwidth
+- adapted map transfer to fit modern network bandwidth
+- framerate independent camera movement
+- fixed v1.41 send map button
+- fixed destruction of siege engines. now engineers are destroyed together with siege
+- fixed unit binding in multyplayer. now bind group is available immediately
+- fixed bug that lead to cow carcass disappearing when it hit nearby area of siege unit
+- fixed incorrect destination point for military units
+- fixed route stuck for all labour units
+- fixed fast workers bug
+- fixed building's destruction gives double resources bug
+- fixed rally point sprite for horse archer
+- fixed attack focus of quarry stone pile
+- fixed missing space warning for destroyed buildings
+- fixed draw bridge destruction when neighbor building is destroyed
+- fixed cathedral rally point
+- fixed situation when labour and siege units stuck in a moat
+- fixed destruction of units hidden inside building
+- fixed bug that lead to climbing on a ladder back and forth
+- fixed assassin attack during climbing
+- fixed plants visualization for some maps
+- fixed stockpile destruction
+- fixed color table for some units
+- fixed save file name in multiplayer matches
+- deselect preview of the unique buildings after placement
+- tent and tunnel deselection disabling has been improved
+- draw preview of the building during camera movement
+- show version mismatch message in lobby chat
+- changed order of armory, stockpile and market products so they match each other
+- tons of other less significant bug fixes
+- Shift + drag to draw moat line (similar to building a wall)
+</details>
 
 
 ## AI Improvements
@@ -104,6 +173,15 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - [Improve and AIC-ify AI panic gold tributes](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/47)
 - Allow AI-to-AI resource and help requests: Requests by allied AI players should be treated exactly the same way as requests by allied human players, instead of being skipped. 
 - Add AIC parameters for the sortie recruitment probability. In vanilla, sorties are always recruited and prioritized over anything else, which often drains a lot of valuable gold and/or weapons from the AIs for little effect, and also generally heavily limits AI modders' ability to develop differently-behaving AI characters. (As a hacky "workaround" for the complete lack of control over sortie recruitment, many currently use a trick to disable sorties for their AIs entirely by setting Monks as sorties, since those are generally ignored by the AI for whatever reason.) 
+- Add an AIC parameter for toggling between the current DefUnit recruitment behaviour ("try to recruit equally between all DefUnit entries, skip if insufficient goods, independent of current distribution of existing units") and a new variant ("try to maintain equal distribution, i.e. reserve equal unit count for each DefUnit entry, and do not 'replace' one type of unit with another"). That alternative behaviour makes it easier to balance more diverse unit compositions that are currently avoided by AI creators due to the lack of long-term unit distribution control. 
+- Have separate unit slots in the AIC for outer patrol def units (as opposed to wall def units). This allows more diverse AI behaviour, and also allows more control to achieve senseful usage of the outer patrols. (E.g. horse archers, knights or pikemen may be useful in outer patrols, but they are rarely useful as a wall def. Meanwhile, slingers or archers as outer patrols make less sense than on top of walls and towers, as they tend to die very easily outside.) 
+- Fix AI despawning their own attack units when no pathing to own keep is found
+- Fix AI attack army units sometimes freezing in place indefinitely when all laddermen die
+- Improve raid behaviour: instead of targetting the oldest (accessible) buildings of an enemy, allow targetting nearby (acccessible) enemy buildings, to avoid endless, nonsensical suicide raid maneuvers
+- Attacking assassin pathing improvements: a) assassin slot: do not go for gatehouses of other players than the attack target (and ideally: not for gatehouses with drawbridges, if others without a drawbridge exist), b) other slots: act as if castle is open, even when it is not - when the castle is open somewhere, they climb across walls to reach the keep, which is a lot more useful than them mindlessly attacking walls with their blades. 
+- Rework and AIC-ify attack increase factor. 
+  - This allows different dynamics for different AI characters, e.g. some starting out with a smaller first attack but scaling up faster, others starting out with a larger base army but scaling up more slowly (for more frequent attacks). 
+  - In vanilla, the (global) increase factor depended on the starting conditions (Normal/Crusader/Deathmatch and/or Human/AI advantage). Maybe such a distinction based on match starting conditions or a global, or via a UCP-GUI-configurable global multiplier similar to the current implementation, could be integrated with the new AIC parameter, so that players can still have a global modifier to customize their overall playing experience, while individual AIs can still scale individually. 
 
 
 ## Map Editor Improvements
@@ -123,6 +201,7 @@ We want players to be able to create high-quality maps and scenarios with as lit
 ## Multiplayer Improvements
 We want to make multiplayer accessible, enjoyable and configurable so that different people can play to their liking. 
 - QoL improvements, e.g. 
+  - Allow players to change colors (maybe via lobby chat commands?)
   - Improved ingame and/or game-end statistics 
   - Better chat (history) display 
   - Replay system integration 
@@ -141,12 +220,13 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
   - Improve UX: Improve lobby creation / pw enter UI, consider adding more info to the lobby search UI (e.g. indicator for running games, player count in lobby, settings/gamemode used by lobby)
 - Enable dynamic alliances in MP (in SH1, this setting actually exists as a MP lobby option!)
 - Potentially we can make it work to have ranked games, and a ranking system with some ranking tables to be viewed over the UCP website? (see "Settlers United" for a _Settlers IV_ community modding project, similar to the UCP, that did just that!) 
-- SH1 had a "king of the hill" multiplayer gamemode. Maybe there's disabled remnants of this still in SHC that could be used to enable this for SHC multiplayer as well? 
+- SH1 had a "king of the hill" multiplayer gamemode. Probably there's disabled remnants of this still in SHC that could be used to enable this for SHC multiplayer as well. (The SHCPlayer mod does this already)
 - Also, more generally speaking, if possible, some additional gamemodes could be quite interesting. E.g. 
   - "2 Player Co-op": 2 (human) players sharing the same "logical" player slot so they can share and control the same eco, units, etc. (a bit like the so-called "active spectator mode" in singleplayer that allows sharing the same player slot with an AI, something that is possible and used already)
   - "Multiplayer scenarios": Maps with scripted events, invasions (and possibly also AI opponents) that can be played by multiple players. 
   - Perhaps allow starting any singleplayer map in MP via "2 Player Co-op" (i.e. multiple humans interacting all with logical player 1) --> Instantly we get a cooperative "freebuild", cooperative campaigns, cooperative scenarios
 - Make MP-relevant info more available in the UCP3 GUI regarding what to do consider / how to play MP with the UCP, promoting relevant discords, setups, helpful info, etc. Maybe even displaying currently open MP game lobbies? 
+- Improve moat-drawing in MP
 
 
 ## Communication and Guidance
@@ -158,7 +238,7 @@ We want to make the UCP, its features and general functionality, as well as cool
 - Guide people to the discord (and especially the help/faq resources available there) as well as the UCP website more prominently from the UCP GUI. (Currently you need to find the small banner inside the "credits" modal, and get no context what to expect on the discord; and the website is linked nowhere at all, iirc.)
 - The first hurdle to new users is already finding the correct github repository and finding the correct download on there. For tech-savvy people, this is not an issue, but it happens often enough that people don’t find their way and require manual assistance. We can probably improve on this somehow? Can we also make the faq on the discord server more prominent for people who newly join the discord server? 
 - Info graphics on certain things can go a long way, combining the static structure and persistence of texts with the visuality of images or tutorial videos. They can be used not only specifically to explain the UCP itself (e.g. "How To Create an Extension", "How To Use a Pack I heard of" or "How Feature XY works / Before-and-After"), but also certain aspects of the game (e.g. "Hotkeys", "Multiplayer caveats and troubleshooting", "Unit stances", or some mapmaking-related topics). \
-Things like a proper "Hotkeys" overview... that's info that pro players may know by heart at some point, but it is still a valuable resource to new or casual players, making it more accessible to use these hotkeys by making people more aware of them (both for vanilla and possibly UCP-extended ones in the future). And generally speaking, this sort of thing can make all the difference between a feature getting used vs being ignored for quite many people. (In the year 2024, there's still people who are absolutely amazed after discovering they can simply press F1 in Freebuild mode to access a menu for spawning events and invasions, use number keys to set rally points for unit recruitment, press Ctrl+M to open the trading post menu, etc.) \
+Things like a proper "Hotkeys" overview... that's info that pro players may know by heart at some point, but it is still a valuable resource to new or casual players, making it more accessible to use these hotkeys by making people more aware of them (both for vanilla and possibly UCP-extended ones in the future). And generally speaking, this sort of thing can make all the difference between a feature getting used vs being ignored for quite many people. (In the year 2024, there's still people who are absolutely amazed after discovering they can simply press F1 in Freebuild mode to access a menu for spawning events and invasions, use number keys to set rally points for unit recruitment, press Ctrl+M to open the trading post menu, or even numpad +- to change the game speed.) \
 <details><summary>Example: Settlers United ("the UCP for _Settlers IV_") uses this approach. You can open an infographic about the game's (SU-extended) Hotkeys in a separate window through the SU-Launcher. (**show image**)</summary>
 
 ![Settlers United Hotkeys Infographics](https://github.com/user-attachments/assets/892da70b-0a29-4fd4-8fca-c5c9b7020108)
@@ -166,7 +246,7 @@ Things like a proper "Hotkeys" overview... that's info that pro players may know
 </details>
 - Tutorial / guide texts are currently few and far apart, spread across Github wiki pages, the UCP website and some discord channels. We should try and establish the wiki as a knowledge base where all relevant info can be found, and make sure the github wiki is more easily found by users from elsehwere (UCP GUI, Website, Discord). Writing and/or updating guides as well, ofc (AIC editing in particular!). 
 - The UCP GUI itself currently is a bit of a "text monster" (just like this wiki page^^) that is all about reading and reading and reading, with very little to *look at* besides the Reconquista teaser header backdrop image. And with a lack of visualisation and built-in "help resources" in visual or also textual form, a lot of people are currently more confused or scared or overwhelmed than they'd have to be. 
-
+- Guide people to the different github repos for creating issues
 
 
 > [!NOTE]
