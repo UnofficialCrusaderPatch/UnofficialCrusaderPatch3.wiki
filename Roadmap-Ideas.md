@@ -1,7 +1,7 @@
 > [!NOTE]
 > Work in progress! \
 > TODO:
-> - Add more stuff (none of the sections is fully complete yet, some are plain-empty so far) 
+> - ~~Add more stuff (none of the sections is fully complete yet, some are plain-empty so far)~~ 
 > - Using this list of ideas to make something that remotely resembles a roadmap, or at least some more structure / metadata 
 > - Encapsulate a few more things into their own issue threads to link to 
 
@@ -15,6 +15,7 @@
 - [AI Improvements](#ai-improvements)
 - [Map Editor Improvements](#map-editor-improvements)
 - [Multiplayer Improvements](#multiplayer-improvements)
+- [AIV-Editor Improvements](#aiv-editor-improvements)
 - [Communication and Guidance](#communication-and-guidance)
 
 
@@ -32,6 +33,10 @@ Some examples:
 - Additional hotkeys for the game (e.g. selecting different building types or other objects for placement, and/or opening different menus, as is common in many other RTS games). 
 - Input remapping system / customizable hotkeys \
   (Note: This and the hotkeys can also be implemented very incrementally, extending the systems over time. If it initially only covers a few things, or is only configurable via some JSON text file, that's perfectly fine - it still provides significant added value and can generate feedback that helps guide further improvements.) 
+- Fix sounds being played only from part of the game window (I think limited to pre-HD-update resolutions, i.e. 1024x768?) 
+- Fix sounds from videos (e.g. some vanilla AI messages, some workshop videos) disregarding the game's sound volume game settings
+- Fix FX sound volume setting being initialized to wrong value when starting the game (ignoring the fx sound settings value) 
+
 
 
 ## Game Visuals
@@ -60,8 +65,11 @@ We want to make sure there is no confusion for users in the GUI, and players can
 ## User-Generated Content
 Generally, we want to encourage and assist people with adding new, high quality content to the UCP store, as well as improving managing and finding the content you are interested in more easily as the store fills more. But if we can, we should also aid people in creating new content in the first place. 
 - See [Map Editor Improvements](#map-editor-improvements) for some improvements for creating new maps. 
-- Allow custom trails for regular Crusader as well, and make such custom trail definitions available as extensions via UCP store (for SHC and SHC-E respectively). 
-- Maybe even add support for custom campaigns? (See [Custom Campaigns](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/51) for more details.)
+- Allow custom skirmish trails for regular Crusader as well, and make such custom trail definitions available as extensions via UCP store (for SHC and SHC-E respectively). 
+- Maybe even add support for custom campaigns? (See [Custom Campaigns](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/51) for more details.) \
+Ideally have could even set up a more flexible campaign format that allows using skirmish-trail-config missions together with regular scenario missions and skirmish-scenario maps in a single campaign. (At the end of the day, a campaign only needs to care about a list of missions with a defined order of playing/unlocking, and the individual missions can do "whatever they want". That way, we can freely combine the best from skirmish trails and the historical campaigns section.) 
+- Enable scenario events for skirmish-type maps (would enable scenarios involving both AI and events, as well as co-op missions for MP with objectives other than „kill all other players“)
+- Provide some improved handling for the cr.tex file and changes to it. Currently, it is pretty much impossible to merge different changes to parts of the file, while touching parts of the file is required for many different changes. Notably, with the new UCP3 AI format, changes for AI descriptions / message texts can already be specified separately now, which makes it a lot easier and more modular to do such changes. 
 - Continue to work with content creators to release some awesome existing community content as UCP store entries. Maps/mission packs, AIs, texture packs (e.g. Monsterfish's adjusted SH1 and SHC texture packs, or also Steinhauer's nordic pack or Salen's "volcanic" pack), etc. 
 <details><summary>Example: Salen's pack, quite the change from vanilla visuals :D (**show image**)</summary>
 
@@ -80,7 +88,9 @@ Improving gameplay, possibly even providing new features, game modes or supporti
   - Reworking religion / priests beyond a simple rebalancing value change (see [Priest Behaviour Rework](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/48)
   - Disable "stance inheritance" (when selecting a number of units, they all switch to the stance that the majority of the selected units had before), since this messes things up more often than not
   - Vary ranged units' targetting priorities based on their unit stances (allows for more strategic depth and control over unit behaviour as a player)
+  - Assassin visibility has 3 states: Invisible, Partially Visible (semi-transparent) and Fully Visible. Currently, enemy ranged units already target Partially Visible assassins. It would be better though, if they would only target Fully Visible assassins. That way, the detection range difference between partial and full visibility could also be tweaked to provide more nuanced balancing for assassins, as they are a very controversial unit. 
   - Rework stables' horse spawning: Reduce their basic horse spawn rate, but allow them to "refill" their 4 horse spots without requiring the recruited knights to die first. That way, it becomes more feasible for AIs to use knights without requiring huge AIVs filled with tons of stables. It also potentially improves knight balancing for multiplayer. 
+  - (Experimental idea: Display enemy assassins as workers of the viewing player (e.g. hunters or woodcutters) while undetected, instead of making them invisible. That way, the player doesn't immediately know this is an enemy unit, but depending on location and movement patterns can already *suspect* it, and knows that there is a unit there at all. This would be a visual change only, i.e. assassin unit stats would be unaffected; while climbing walls, an assassin would be temporarily "uncloaked" visually (as workers lack a climbing animation, and as such an action would be very suspicious either way).)
 - Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
 - Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
 - Finish the replay system! (arguably, this is useful both for multiplayer as well as regular singleplayer, AI battles and game balancing testing or mechanics analysis videos) 
@@ -93,6 +103,7 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Hotkey to reduce current unit selection to only injured units (below 50% HP, potentially the percentage being configurable; kudos for the idea go to _Settlers IV_). That way, you can more easily pick injured units to send them away for healing them back up near a healer. 
 - Improve unit pathing around fire: If there is a path around the fire, take it instead of running right into the fire. 
 - Slow down / limit instant fire spreading through adjacent buildings
+- Disable getting back resources from deleting burning buildings. 
 - Fix that selecting a unit temporarily slows down running units (e.g. knights) to walking
 - Improve handling of units with different movement speeds: Make them not slow down on selection and default to running at their individual speeds; double-click for moving at the same speed. (Vanilla: Slows down when selecting, default to same speed, double-click for moving at individual speeds.)
 - Revisit the old WIP extension that allows placing buildings over of workers. Ideally, we can make it smarter (displace instead of despawning units, or limit despawning to blocked tiles only – open farmland or other walkable areas inside a building's area shouldn’t despawn units on them!), and ofc multiplayer-compatible. Ideally, it would also be somewhat configurable. One interesting option might also be limiting the feature to „ambient units“, i.e. neither military nor working population, but only mothers and children, jester, travelling fair units, drunkards, hunting dogs, ghosts, as well as possibly unemployed peasants - effectively treating them all like chicken, who are another ambient unit that can already be built-over. 
@@ -106,6 +117,10 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Automarket with proper balancing (i.e. using it comes with some sort of cost)
 - Add hotkeys (e.g. shift / ctrl) for batch-recruiting and batch-buying/selling
 - Allow setting to sleep individual buildings as an alternative to setting to sleep all buildings of the same type. 
+- SH1 had 4 difficulty tiers that could be selected for scenario missions. SHC does not offer this functionality to the user via the vanilla GUI, but probably the code still contains most or all the relevant game logic from SH1 to make it accessible. 
+- SH1 had score end-screens for scenario missions. This provided players a way to compare their performance to previous own runs, or with other players. Besdies, it is also just a very general "game-y" thing to have a highscore for missions. If the internal logic for it is still present in SHC, it could be cool to make this available again. 
+- SHC-E: Restore visibility of hidden menus (create scenario maps, play custom scenario, play castle builder). Those menus can already be accessed ingame via some tricks and workarounds, and are then fully functional (same goes for the content that can be accessed that way), so it is just nonsensical to not have them displayed regularly. 
+- Allow running SHC and SHC-E in parallel (for testing and development of content and features)
 - Maybe we can achieve some sort of cooperation with the [SHCPlayer mod](https://www.moddb.com/mods/shcplayer) by JuGGerNaunT? By now, it has been updated to work with v1.41, and there's a bunch of cool improvements there, including: 
 <details><summary>SHCPlayer contents (excerpt): (**show list**)</summary>
 
@@ -182,6 +197,7 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Rework and AIC-ify attack increase factor. 
   - This allows different dynamics for different AI characters, e.g. some starting out with a smaller first attack but scaling up faster, others starting out with a larger base army but scaling up more slowly (for more frequent attacks). 
   - In vanilla, the (global) increase factor depended on the starting conditions (Normal/Crusader/Deathmatch and/or Human/AI advantage). Maybe such a distinction based on match starting conditions or a global, or via a UCP-GUI-configurable global multiplier similar to the current implementation, could be integrated with the new AIC parameter, so that players can still have a global modifier to customize their overall playing experience, while individual AIs can still scale individually. 
+- Add an AIC-parameter or two for customizing well-sleeping behaviour. That way, AI creators can have more control over the vanilla behaviour of setting all wells and water pots to sleep when low on gold. Parameters would define a threshold for "low on gold", as well as a duration value specifying for how long the AI needs to be below the "low on gold" threshold value before wells should be set to sleep. (Note: Different AIs already seem to differ in that regard in vanilla by some means... so possibly one of the current Unknown's is secretly already related to this?)
 
 
 ## Map Editor Improvements
@@ -193,9 +209,14 @@ We want players to be able to create high-quality maps and scenarios with as lit
   - Hotkeys and other UX improvements (e.g. providing hotkeys to select and switch between frequently-used objects, submenus and brush sizes, updating the menu even when not currently hovering over it, updating up-to-date random rock rotation preview).
   - Customizing map editor placement tools by changing hardcoded parameters (e.g. spawn counts for animal herds, controlling rock variants, extending min/max height limits for smoothing and other height-change tools, setting (and displaying) plateau tool heights on the fly, customizing wall height values, river depths, etc.). 
   - Customizing map properties (size, player colors, etc.). 
-  - Adding and editing events and conditions, including ones that are unavailable in the scenario editor UI or have inadequate limitations for their parameters that limit their configurability in the vanilla editor. 
+  - Adding and editing events and conditions, including ones that are unavailable in the scenario editor UI (e.g. time on/off, binks on/off, cede castle) or have inadequate limitations for their parameters that limit their configurability in the vanilla editor (e.g. invasion troop numbers are 32bit integers, but are limited in the UI to only 10 for some unit types, and 50, 100 or 200 for others; invasion player is limited by the UI to player2/3, but could be any player in theory, including player1; resource amounts for starting goodas and event conditions, as well as repeat intervals for invasions skip certain random values). 
   - Directly setting game speed to very low or high values for testing purposes. 
   - ...
+- Fix hidden/broken functionality for switching between different map types (king of the hill for multiplayer, as well as generally selecting different types for singleplayer maps). Nonsensical decision to disable pre-existing UI buttons from SH1 which leads to many issues for SHC mapmaking, while the internal functionality still exists in the game. 
+- Make SHC-E maps generally compatible with SHC (or provide a way to convert them back to an SHC-compatible format somehow). 
+- Make it possible to import/export standardized map properties (map type, size, starting goods/gold/date, trading/unit/building availability, description text, start tax levels/rations/gold (yes, again, separate value!)), as well as the list of scenario events for a map, via the UCP (e.g. in json or yaml format). This would allow editing them via any text editor, reusing some event presets, but also make usage and testing of vanilla-hidden event types and conditions a lot easier without requiring complicated ingame UI reworks. \
+Last but not least, this would also enable the UCP GUI to potentially display some relevant map properties (like map size and type) for e.g. map packs in the UCP store in the future. 
+- SHC removed an entire class of events that SH1 had, which is messages. Considering pretty much everything else was untouched compared to SH1, it might be possible to re-enable message events. If that is doable, this would also make it a lot easier to include custom messages for user-created scenario maps. 
 
 
 ## Multiplayer Improvements
@@ -209,6 +230,7 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
   - Ability for the host to change game speed in MP at runtime 
   - Additional MP lobby options/UI improvements, etc. 
   - Fix issues with player names and chat messages sometimes turning invisible (seemingly random), both in MP lobbies and ingame
+  - Enable syncing host’s UCP config with all lobby participants 
 - Multiplayer stability improvements (networking code improvements or parameter customization to avoid issues where possible, e.g. input latency („fake lag“) parameter. Ideally, some parameters could also be adjusted during the game by the host (e.g. via new GUI elements or text-based chat commands), or at least in the multiplayer lobby screen --> ties in with QoL improvements for MP lobby options/UI) 
 <details><summary>Example: Settlers United ("the UCP for _Settlers IV_") provides custom options UI in multiplayer lobbies; some of the option can be used/changed during a running game as well. (**show image**)</summary>
 
@@ -229,6 +251,14 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
 - Improve moat-drawing in MP
 
 
+## AIV-Editor Improvements
+One of the longest-available types of user-generated content, and for a while potentially the most active field of community interaction and innovation, is AIVs. The AIV editor has been available for over 20 years now, and has never really received much love. (Notable exceptions were some user-made visual reskins, and a small tweak that came with UCP v2.06, allowing placement of more than 5 troop spots for siege engines.) 
+Over the years, a number of deficiencies, bugs and UX issues have been found. 
+- Similar to the map editor, also the AIV editor has been augmented locally by some people via CE scripts, mostly providing hotkeys to navigate the AIV editor more effectively, but also providing some UX improvements and access to otherwise-inaccessible stuff. Integrating that in the AIV editor, or finding a good way to distribute it in a well-usable way would be nice. 
+- The AIV editor currently lacks the ability to place troop spots for monks and tunnelers to the AIV editor, as those are missing entirely in the vanilla AIV editor UI. Also, oil pot engineers only have 9 spots (see [Feature request: Fix usage of oil pot engineer troop spots in AIV](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/31)), while siege engines currently have 10 spots but not all of them are usable (AI skips some of them, and crashes when trying to use the 10th spot). Providing support for 10 unit spots for all these would be great. 
+- Extending the number of troop spots beyond 10 would also be cool. (Albeit that would likely require an internal data format adjustment, complicating things.)
+
+
 ## Communication and Guidance
 We want to make the UCP, its features and general functionality, as well as cool user-generated content more well-known and accessible. The UCP already provides a ton of stuff (and a lot of it is by now even taken for granted / as a baseline for our community), but besides some videos of a few people using the UCP behind the scenes in some way (e.g. for AI battles), there's still rather little presence of it online, and for some aspects of the UCP, many people struggle to find adequate information. 
 - Include more info stuff in the GUI directly, or embed/link to resources like explanation or showcase videos on YouTube about individual aspects. The last couple releases of UCP2 featured some images and GIFs to illustrate and showcase new features on the GitHub release pages. Something like this in the UCP3 GUI could help visualize how things work. 
@@ -237,7 +267,7 @@ We want to make the UCP, its features and general functionality, as well as cool
 - Add a feedback form / links (to discord's feedback section, to github issue sections) in the UCP GUI. 
 - Guide people to the discord (and especially the help/faq resources available there) as well as the UCP website more prominently from the UCP GUI. (Currently you need to find the small banner inside the "credits" modal, and get no context what to expect on the discord; and the website is linked nowhere at all, iirc.)
 - The first hurdle to new users is already finding the correct github repository and finding the correct download on there. For tech-savvy people, this is not an issue, but it happens often enough that people don’t find their way and require manual assistance. We can probably improve on this somehow? Can we also make the faq on the discord server more prominent for people who newly join the discord server? 
-- Info graphics on certain things can go a long way, combining the static structure and persistence of texts with the visuality of images or tutorial videos. They can be used not only specifically to explain the UCP itself (e.g. "How To Create an Extension", "How To Use a Pack I heard of" or "How Feature XY works / Before-and-After"), but also certain aspects of the game (e.g. "Hotkeys", "Multiplayer caveats and troubleshooting", "Unit stances", or some mapmaking-related topics). \
+- Info graphics on certain things can go a long way, combining the static structure and persistence of texts with the visuality of images or tutorial videos. They can be used not only specifically to explain the UCP itself (e.g. "How To Create an Extension", "How To Use a Pack I heard of" or "How Feature XY works / Before-and-After"), but also certain aspects of the game (e.g. "Hotkeys", "Multiplayer caveats and troubleshooting", "Unit stances", or some mapmaking-related topics like all the "hidden" menus and map editor hotkeys, which most people still don't know about at all). \
 Things like a proper "Hotkeys" overview... that's info that pro players may know by heart at some point, but it is still a valuable resource to new or casual players, making it more accessible to use these hotkeys by making people more aware of them (both for vanilla and possibly UCP-extended ones in the future). And generally speaking, this sort of thing can make all the difference between a feature getting used vs being ignored for quite many people. (In the year 2024, there's still people who are absolutely amazed after discovering they can simply press F1 in Freebuild mode to access a menu for spawning events and invasions, use number keys to set rally points for unit recruitment, press Ctrl+M to open the trading post menu, or even numpad +- to change the game speed.) \
 <details><summary>Example: Settlers United ("the UCP for _Settlers IV_") uses this approach. You can open an infographic about the game's (SU-extended) Hotkeys in a separate window through the SU-Launcher. (**show image**)</summary>
 
