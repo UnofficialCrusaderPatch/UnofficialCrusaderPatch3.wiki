@@ -3,6 +3,9 @@
 > TODO:
 > - ~~Add more stuff (none of the sections is fully complete yet, some are plain-empty so far)~~ 
 > - Using this list of ideas to make something that remotely resembles a roadmap, or at least some more structure / metadata 
+>   - Going the contents again, re-sorting some of it and adjusting the categories a bit / introducing some sub-categories that help summarize groups of similar, smaller points more easily. (If you think there's some useful category names that are not currently in there, please feel free to point it out.)
+>   - Probably also something in the ways of prioritization/relevance/size would probably help, albeit ofc everyone working on the UCP is free to work on things they personally deem relevant or enjoyable.
+>   - Extracting some sort of summary for a higher-level overview of areas, which would be a bit closer to the initial post this originated from
 > - Encapsulate a few more things into their own issue threads to link to 
 
 
@@ -278,6 +281,4 @@ Things like a proper "Hotkeys" overview... that's info that pro players may know
 - The UCP GUI itself currently is a bit of a "text monster" (just like this wiki page^^) that is all about reading and reading and reading, with very little to *look at* besides the Reconquista teaser header backdrop image. And with a lack of visualisation and built-in "help resources" in visual or also textual form, a lot of people are currently more confused or scared or overwhelmed than they'd have to be. 
 - Guide people to the different github repos for creating issues
 
-
-> [!NOTE]
-> TODO
+---
