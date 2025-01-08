@@ -51,6 +51,8 @@ However, small-scale changes within the existing system's limitations can provid
 - Make the max height for a select few key textures (wall and cliff sides) configurable, because with vanilla they loop for tall walls/cliffs, which looks kinda stupid and heavily limits options for retexturing them nicely. (Working prototype for this exists, iirc) 
 - There are 2 "growth stages" for dead trees. Currently, both stages show the same texture, but the sprite sheets for trees actually contain 2 different sprites. 
 - Add a (customizable) multiplier for the despawn time of all dead unit corpses. Allows players to have corpses remain longer (immersion / more dramatic battlefields), or let them despawn faster. 
+- Fix skulls spawning ever-more ravens 
+- Fix AI flags/braziers getting placed many times in the same spot 
 
 
 ## UCP Customization and UI/UX
@@ -69,10 +71,12 @@ We want to make sure there is no confusion for users in the GUI, and players can
 Generally, we want to encourage and assist people with adding new, high quality content to the UCP store, as well as improving managing and finding the content you are interested in more easily as the store fills more. But if we can, we should also aid people in creating new content in the first place. 
 - See [Map Editor Improvements](#map-editor-improvements) for some improvements for creating new maps. 
 - Allow custom skirmish trails for regular Crusader as well, and make such custom trail definitions available as extensions via UCP store (for SHC and SHC-E respectively). 
+- Remove the x3 Gold multiplier for extreme Trail (optional addition: allow custom start goods for individual skirmish trail missions)
 - Maybe even add support for custom campaigns? (See [Custom Campaigns](https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch/issues/51) for more details.) \
 Ideally have could even set up a more flexible campaign format that allows using skirmish-trail-config missions together with regular scenario missions and skirmish-scenario maps in a single campaign. (At the end of the day, a campaign only needs to care about a list of missions with a defined order of playing/unlocking, and the individual missions can do "whatever they want". That way, we can freely combine the best from skirmish trails and the historical campaigns section.) 
 - Enable scenario events for skirmish-type maps (would enable scenarios involving both AI and events, as well as co-op missions for MP with objectives other than „kill all other players“)
 - Provide some improved handling for the cr.tex file and changes to it. Currently, it is pretty much impossible to merge different changes to parts of the file, while touching parts of the file is required for many different changes. Notably, with the new UCP3 AI format, changes for AI descriptions / message texts can already be specified separately now, which makes it a lot easier and more modular to do such changes. 
+- Allow hiding Maps from Map selection for custom skirmishes or the "play custom scenario" menu (campaign-only / skirmish-trail-only maps not fit for general standalone playing only clutter the map lists otherwise)
 - Continue to work with content creators to release some awesome existing community content as UCP store entries. Maps/mission packs, AIs, texture packs (e.g. Monsterfish's adjusted SH1 and SHC texture packs, or also Steinhauer's nordic pack or Salen's "volcanic" pack), etc. 
 <details><summary>Example: Salen's pack, quite the change from vanilla visuals :D (**show image**)</summary>
 
@@ -94,7 +98,9 @@ Improving gameplay, possibly even providing new features, game modes or supporti
   - Assassin visibility has 3 states: Invisible, Partially Visible (semi-transparent) and Fully Visible. Currently, enemy ranged units already target Partially Visible assassins. It would be better though, if they would only target Fully Visible assassins. That way, the detection range difference between partial and full visibility could also be tweaked to provide more nuanced balancing for assassins, as they are a very controversial unit. 
   - Rework stables' horse spawning: Reduce their basic horse spawn rate, but allow them to "refill" their 4 horse spots without requiring the recruited knights to die first. That way, it becomes more feasible for AIs to use knights without requiring huge AIVs filled with tons of stables. It also potentially improves knight balancing for multiplayer. 
   - (Experimental idea: Display enemy assassins as workers of the viewing player (e.g. hunters or woodcutters) while undetected, instead of making them invisible. That way, the player doesn't immediately know this is an enemy unit, but depending on location and movement patterns can already *suspect* it, and knows that there is a unit there at all. This would be a visual change only, i.e. assassin unit stats would be unaffected; while climbing walls, an assassin would be temporarily "uncloaked" visually (as workers lack a climbing animation, and as such an action would be very suspicious either way).)
-- Make it possible to use map settings like trading, building and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
+- Make it possible to use map settings like trading, building, weapon production and recruiting restrictions for skirmish maps (trails and custom skirmish), as well as multiplayer as well. 
+- Make it possible to set recruiting restrictions for cathedrals and the engineers guild at all.
+- Update attack behavior for spawner Units - right now they behave like vanilla attack army (probably main army slots?), and are not benefitting from UCP attack behaviour improvements
 - Potentially do improvements to the "fluidity" of gameplay, if possible (like pathfinding updates or how often AI can trade per game month, maybe even reducing the lagspikes happening when larger amounts of units are given movement orders). 
 - Finish the replay system! (arguably, this is useful both for multiplayer as well as regular singleplayer, AI battles and game balancing testing or mechanics analysis videos) 
 - "Officially" add the "active spectator mode" (both a human player and an AI being present on player 1 slot at the same time) as an option. Currently, it can already be enabled via some tricks/workarounds, but that's always a bit hacky and can potentially "corrupt" maps unintentionally. 
@@ -220,6 +226,7 @@ We want players to be able to create high-quality maps and scenarios with as lit
 - Make it possible to import/export standardized map properties (map type, size, starting goods/gold/date, trading/unit/building availability, description text, start tax levels/rations/gold (yes, again, separate value!)), as well as the list of scenario events for a map, via the UCP (e.g. in json or yaml format). This would allow editing them via any text editor, reusing some event presets, but also make usage and testing of vanilla-hidden event types and conditions a lot easier without requiring complicated ingame UI reworks. \
 Last but not least, this would also enable the UCP GUI to potentially display some relevant map properties (like map size and type) for e.g. map packs in the UCP store in the future. 
 - SHC removed an entire class of events that SH1 had, which is messages. Considering pretty much everything else was untouched compared to SH1, it might be possible to re-enable message events. If that is doable, this would also make it a lot easier to include custom messages for user-created scenario maps. 
+- Make it possible to erase seagulls
 
 
 ## Multiplayer Improvements
@@ -233,7 +240,8 @@ We want to make multiplayer accessible, enjoyable and configurable so that diffe
   - Ability for the host to change game speed in MP at runtime 
   - Additional MP lobby options/UI improvements, etc. 
   - Fix issues with player names and chat messages sometimes turning invisible (seemingly random), both in MP lobbies and ingame
-  - Enable syncing host’s UCP config with all lobby participants 
+  - Display warning in lobby if a player has a different UCP config than the host
+  - Enable syncing host’s UCP config with all lobby participants (Note: Some specific things, like AI names and messages may be tricky to sync correctly, if players with different game languages play together!)
 - Multiplayer stability improvements (networking code improvements or parameter customization to avoid issues where possible, e.g. input latency („fake lag“) parameter. Ideally, some parameters could also be adjusted during the game by the host (e.g. via new GUI elements or text-based chat commands), or at least in the multiplayer lobby screen --> ties in with QoL improvements for MP lobby options/UI) 
 <details><summary>Example: Settlers United ("the UCP for _Settlers IV_") provides custom options UI in multiplayer lobbies; some of the option can be used/changed during a running game as well. (**show image**)</summary>
 
