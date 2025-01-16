@@ -39,6 +39,7 @@ Some examples:
 - Fix sounds being played only from part of the game window (I think limited to pre-HD-update resolutions, i.e. 1024x768?) 
 - Fix sounds from videos (e.g. some vanilla AI messages, some workshop videos) disregarding the game's sound volume game settings
 - Fix FX sound volume setting being initialized to wrong value when starting the game (ignoring the fx sound settings value) 
+- SHC-E: Restore visibility of hidden menus (create scenario maps, play custom scenario, play castle builder). Those menus can already be accessed ingame via some tricks and workarounds, and are then fully functional (same goes for the content that can be accessed that way), so it is just nonsensical to not have them displayed regularly. 
 
 
 ## Game Visuals
@@ -65,6 +66,10 @@ We want to make sure there is no confusion for users in the GUI, and players can
 - Translations! UCP2 was available in multiple languages, but UCP3 is not (yet). 
 - The „UCP2 Legacy“ extension has been named like this because of plans to modularize and cleanup the features in there and put them into different extensions afterwards. However, until that happens (if it happens?), we might want to think about whether the naming for this plugin is ideal, or what we can do to make it more intuitive for people to use this. Maybe some guidance can solve this, though (see below). 
 - Make some UCP-settings customizable at SHC runtime, perhaps? 
+- Currently, much of the UI is focused on content usage, but not content creation. We need more QoL/UX improvements for content creators! 
+  - Option to create empty templates for new plugins (e.g. "AI pack" or "map pack" or "rebalance") that generate the required folder structure and config files, so people do not have to manually remember and create all of that from scratch every time. 
+  - Button to open the extensions folder (in the windows explorer / linux equivalent)
+  - Button to show/select a particular extension inside its containing folder
 
 
 ## User-Generated Content
@@ -131,7 +136,7 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Allow setting to sleep individual buildings as an alternative to setting to sleep all buildings of the same type. 
 - SH1 had 4 difficulty tiers that could be selected for scenario missions. SHC does not offer this functionality to the user via the vanilla GUI, but probably the code still contains most or all the relevant game logic from SH1 to make it accessible. 
 - SH1 had score end-screens for scenario missions. This provided players a way to compare their performance to previous own runs, or with other players. Besdies, it is also just a very general "game-y" thing to have a highscore for missions. If the internal logic for it is still present in SHC, it could be cool to make this available again. 
-- SHC-E: Restore visibility of hidden menus (create scenario maps, play custom scenario, play castle builder). Those menus can already be accessed ingame via some tricks and workarounds, and are then fully functional (same goes for the content that can be accessed that way), so it is just nonsensical to not have them displayed regularly. 
+- Make treb/cat accuracy balanceable (currently it is like a boolean that uses rather large random spread radius when on, and 100% pinpoint accuracy when off, but the spread radius itself needs adjustment... Altaruss know more details)
 - Allow running SHC and SHC-E in parallel (for testing and development of content and features)
 - Maybe we can achieve some sort of cooperation with the [SHCPlayer mod](https://www.moddb.com/mods/shcplayer) by JuGGerNaunT? By now, it has been updated to work with v1.41, and there's a bunch of cool improvements there, including: 
 <details><summary>SHCPlayer contents (excerpt): (**show list**)</summary>
@@ -202,8 +207,13 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Add AIC parameters for the sortie recruitment probability. In vanilla, sorties are always recruited and prioritized over anything else, which often drains a lot of valuable gold and/or weapons from the AIs for little effect, and also generally heavily limits AI modders' ability to develop differently-behaving AI characters. (As a hacky "workaround" for the complete lack of control over sortie recruitment, many currently use a trick to disable sorties for their AIs entirely by setting Monks as sorties, since those are generally ignored by the AI for whatever reason.) 
 - Add an AIC parameter for toggling between the current DefUnit recruitment behaviour ("try to recruit equally between all DefUnit entries, skip if insufficient goods, independent of current distribution of existing units") and a new variant ("try to maintain equal distribution, i.e. reserve equal unit count for each DefUnit entry, and do not 'replace' one type of unit with another"). That alternative behaviour makes it easier to balance more diverse unit compositions that are currently avoided by AI creators due to the lack of long-term unit distribution control. 
 - Have separate unit slots in the AIC for outer patrol def units (as opposed to wall def units). This allows more diverse AI behaviour, and also allows more control to achieve senseful usage of the outer patrols. (E.g. horse archers, knights or pikemen may be useful in outer patrols, but they are rarely useful as a wall def. Meanwhile, slingers or archers as outer patrols make less sense than on top of walls and towers, as they tend to die very easily outside.) 
+- Fix siege tent placement (so far, siege tents are sometimes placed way too far away, or too close to enemy walls, or just not at all; often times they are also placed back-to-back without any gaps, leading to obstructed entrances for some tents)
+- Fix engineer bugs (details needed, may have existing UCP2 github issues; but basically the AI doesn't handle them correctly in some cases, leading to wrong unit counts and other issues)
 - Fix AI despawning their own attack units when no pathing to own keep is found
 - Fix AI attack army units sometimes freezing in place indefinitely when all laddermen die
+- Fix AI attack and harassment siege engine behaviour: Sometimes, FBals/Cats roll into enemy melee range without attacking. 
+- Fix Ai often no longer building harassment siege engines at all later in a match. 
+- Fix AI overbuilding existing harassment or def siege engines with new harassment siege engine tents (which may also contribute to the previous issue?). 
 - Improve raid behaviour: instead of targetting the oldest (accessible) buildings of an enemy, allow targetting nearby (acccessible) enemy buildings, to avoid endless, nonsensical suicide raid maneuvers
 - Attacking assassin pathing improvements: a) assassin slot: do not go for gatehouses of other players than the attack target (and ideally: not for gatehouses with drawbridges, if others without a drawbridge exist), b) other slots: act as if castle is open, even when it is not - when the castle is open somewhere, they climb across walls to reach the keep, which is a lot more useful than them mindlessly attacking walls with their blades. 
 - Rework and AIC-ify attack increase factor. 
