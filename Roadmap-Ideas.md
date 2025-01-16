@@ -53,6 +53,7 @@ However, small-scale changes within the existing system's limitations can provid
 - Add a (customizable) multiplier for the despawn time of all dead unit corpses. Allows players to have corpses remain longer (immersion / more dramatic battlefields), or let them despawn faster. 
 - Fix skulls spawning ever-more ravens 
 - Fix AI flags/braziers getting placed many times in the same spot 
+- Adjust the tower entrance door overlay texture's height offset depending on whether a low or a high wall is adjacent to the tower (currently, even low walls display the entrance door at the same height, thus floating in the air, looking ridiculous). 
 
 
 ## UCP Customization and UI/UX
@@ -130,8 +131,9 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Add an option to prevent spawning of „ambience units“ (hovel mothers/children, jesters, drunkards, ghosts, chicken). Especially when playing on non-Extreme, this should save a fair bit in terms of global unit limit usage, which comes very handy in matches with many AIs. At the same time, this would also enable players to not have to deal with those "useless" and semi-randomly wandering units blocking construction spaces in competitive gameplay without requiring more invasive options such as allowing general placement of buildings over own units. 
 - Fix units disappearing from control groups if reselecting them with the control group number key while they move onto a gatehouse
 - Fix keep entrance becoming temporarily blocked (pathfinding bug)
+- Fix that weapon type restriction settings for weapon production buildings are generally ignored for scenario maps
 - Fix/rework FireBallista targetting to not all lock onto a single target, and instead behave more like all other ranged units, who spread their shots over multiple enemy units. (Currently, whenever you have a group of more than maybe 2-3 FBals, they end up losing most of their damage to massive overkill every time they shoot, often making it almost useless to even have more of them. 
-- Automarket with proper balancing (i.e. using it comes with some sort of cost)
+- Automarket with proper balancing (i.e. using it comes with some sort of cost, trading tax %, potentially employ a worker there)
 - Add hotkeys (e.g. shift / ctrl) for batch-recruiting and batch-buying/selling
 - Allow setting to sleep individual buildings as an alternative to setting to sleep all buildings of the same type. 
 - SH1 had 4 difficulty tiers that could be selected for scenario missions. SHC does not offer this functionality to the user via the vanilla GUI, but probably the code still contains most or all the relevant game logic from SH1 to make it accessible. 
@@ -212,9 +214,10 @@ Improving gameplay, possibly even providing new features, game modes or supporti
 - Fix AI despawning their own attack units when no pathing to own keep is found
 - Fix AI attack army units sometimes freezing in place indefinitely when all laddermen die
 - Fix AI attack and harassment siege engine behaviour: Sometimes, FBals/Cats roll into enemy melee range without attacking. 
-- Fix Ai often no longer building harassment siege engines at all later in a match. 
+- Fix AI often no longer building harassment siege engines at all later in a match. 
 - Fix AI overbuilding existing harassment or def siege engines with new harassment siege engine tents (which may also contribute to the previous issue?). 
 - Improve raid behaviour: instead of targetting the oldest (accessible) buildings of an enemy, allow targetting nearby (acccessible) enemy buildings, to avoid endless, nonsensical suicide raid maneuvers
+- Fix harassment siege engines getting stuck inside/behind their own castles
 - Attacking assassin pathing improvements: a) assassin slot: do not go for gatehouses of other players than the attack target (and ideally: not for gatehouses with drawbridges, if others without a drawbridge exist), b) other slots: act as if castle is open, even when it is not - when the castle is open somewhere, they climb across walls to reach the keep, which is a lot more useful than them mindlessly attacking walls with their blades. 
 - Rework and AIC-ify attack increase factor. 
   - This allows different dynamics for different AI characters, e.g. some starting out with a smaller first attack but scaling up faster, others starting out with a larger base army but scaling up more slowly (for more frequent attacks). 
