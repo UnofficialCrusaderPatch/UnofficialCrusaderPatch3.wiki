@@ -16,6 +16,12 @@ The modding framework adds the following command line options:
 - `--ucp-no-security` remove security features permitting non-verified modules to be loaded.
 - `--ucp-security` turn security on manually (only relevant for Development purposes).
 
+#### Example
+The following command line, if executed from the game directory, would disable security, enable the console, and set its verbosity to the highest possible.
+```cmd
+"Stronghold Crusader.exe" --ucp-no-security --ucp-console --ucp-console-verbosity
+```
+
 ### Developer build
 The developer build enables the possibility to developer modules that modify game code. The framework runs arbitrary code read from module folders instead of zip files. It can be downloaded here:
 
