@@ -13,6 +13,8 @@ The modding framework adds the following command line options:
 - `--ucp-console-verbosity 0-2` which sets the verbosity for the logger in the console.
 - `--ucp-console` which enables the console (default is no console).
 - `--ucp-no-console` if you run a Developer build, the console shows by default, this can make you hide it (default false).
+- `--ucp-no-security` remove security features permitting non-verified modules to be loaded.
+- `--ucp-security` turn security on manually (only relevant for Development purposes).
 
 ### Developer build
 The developer build enables the possibility to developer modules that modify game code. The framework runs arbitrary code read from module folders instead of zip files. It can be downloaded here:
