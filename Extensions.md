@@ -9,6 +9,7 @@ The files in an extension are as follows:
 
 - #### /definition.yml
   Required file containing the definition of the extension: its name, version, author, dependencies
+  
   Example:
 ```yml
 name: your-extension-name
