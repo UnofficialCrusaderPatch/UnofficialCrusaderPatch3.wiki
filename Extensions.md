@@ -9,6 +9,20 @@ The files in an extension are as follows:
 
 - #### /definition.yml
   Required file containing the definition of the extension: its name, version, author, dependencies
+  Example:
+```yml
+name: your-extension-name
+author: "Your name"
+version: 1.0.0 # semver version
+dependencies:
+  frontend: ^1.0.0 # which frontend is required
+  framework: ^3.0.6 # which framework is required
+  rebalancer: ^1.0.6 # which dependency and version is required
+type: plugin # either "module" or "plugin"
+display-name: "Your extension display name"
+meta: # meta attribute specifying this file's format
+  version: 1.0.0
+```
 
 - #### /options.yml
   Optional configuration options for your extension, default values and UI display information is defined here.
